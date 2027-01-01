@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bimbel JET Joglo | Les Privat Kelompok SD & SMP, Jakarta Barat</title>
-  <meta name="description" content="Les privat kelompok SD dan SMP di Joglo, Jakarta Barat. Kelas kecil, guru yang sama sepanjang semester, laporan perkembangan berkala." />
+  <title>Bimbel JET Joglo: Try Out TKA, Labschool &amp; Les Kelompok SD–SMP</title>
+  <meta name="description" content="Bimbel kelompok kecil SD &amp; SMP di Joglo, Jakarta Barat. Try Out TKA &amp; Labschool, Pendampingan Ujian, serta kelas reguler mulai Rp 480.000/bulan." />
+  <meta property="og:title" content="Bimbel JET Joglo: Try Out TKA, Labschool &amp; Les Kelompok SD–SMP" />
+  <meta property="og:description" content="Kelas paralel kecil SD (IPAS) &amp; SMP (IPA, IPS), Try Out TKA mulai Rp 60.000/sesi, Labschool Rp 250.000, &amp; Reguler mulai Rp 480.000/bulan." />
+  <meta property="og:url" content="https://bimbeljet.com/" />
+  <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0F1F3D" />
   <link rel="canonical" href="https://bimbeljet.com/" />
 
@@ -556,9 +560,76 @@
     footer a:hover { color: var(--white); }
     .footer-links { display: flex; gap: 1.25rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap; }
 
+    /* ── MOBILE MENU & POLICY NOTE ── */
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1.5px solid rgba(0, 61, 102, 0.25);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--primary, #003D66);
+      cursor: pointer;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem 1.25rem;
+      background: #ffffff;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.35rem 0;
+    }
+    .policy-note {
+      margin-top: 1.5rem;
+      padding: 1.1rem 1.25rem;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 61, 102, 0.14);
+      border-left: 4px solid #D4AF37;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: #334155;
+    }
+    .policy-note strong { color: #003D66; }
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #16A34A;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.05rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .wa-float:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.42);
+    }
+
     /* ── MOBILE ── */
     @media (max-width: 768px) {
       .nav-links { display: none; }
+      .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-cta { font-size: 0.8rem; padding: 0.45rem 0.75rem; }
       section { padding: 3.5rem 1.25rem; }
       .section-a, .section-b, .section-c { padding: 3.5rem 1.25rem; }
       .section-a-content { grid-template-columns: 1fr; gap: 2rem; }
@@ -569,26 +640,27 @@
 </head>
 <body>
 
-<!-- PRELOADER -->
-<div id="preloader">
-  <video src="logo-animation.mp4" autoplay playsinline loop></video>
-  <div class="preloader-bar-wrap">
-    <div class="preloader-bar"></div>
-  </div>
-  <div class="preloader-text">Memuat Bimbel JET...</div>
-</div>
-
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="/" class="logo"><img src="logo-jet-crop.png" width="58" height="40" alt="" />Bimbel <span>JET</span></a>
+    <a href="/" class="logo"><img src="logo-jet-crop.png" width="58" height="40" alt="Logo Bimbel JET" />Bimbel <span>JET</span></a>
     <ul class="nav-links">
       <li><a href="https://pay.bimbeljet.com/kelas">Program</a></li>
       <li><a href="#kenali-saya">Kenali Saya</a></li>
       <li><a href="#untuk-anda-b">Harga</a></li>
       <li><a href="https://pay.bimbeljet.com/pengajar" target="_blank" rel="noopener">Bergabung Jadi Guru</a></li>
     </ul>
-    <a href="https://pay.bimbeljet.com/login" class="nav-cta">Masuk / Daftar</a>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <a href="https://pay.bimbeljet.com/login" class="nav-cta">Masuk / Daftar</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="https://pay.bimbeljet.com/kelas">Program</a>
+    <a href="#kenali-saya">Kenali Saya</a>
+    <a href="#untuk-anda-b">Harga</a>
+    <a href="https://pay.bimbeljet.com/pengajar" target="_blank" rel="noopener">Bergabung Jadi Guru</a>
+    <a href="https://pay.bimbeljet.com/konsultasi">Konsultasi</a>
   </div>
 </nav>
 
@@ -709,42 +781,48 @@
     <h2>Harga dan isi programnya tertulis di sini</h2>
 
     <div class="harga-grid">
-      <div class="harga-card">
-        <span class="harga-jenjang">SD Kelas 4 & 5</span>
-        <span class="harga-nominal">Rp 4.500.000</span>
-        <span class="harga-period">per semester · 40 sesi</span>
-        <span class="harga-per-sesi">= Rp 112.500 / sesi</span>
-      </div>
       <div class="harga-card featured">
-        <span class="harga-jenjang">SD Kelas 6</span>
-        <span class="harga-nominal">Rp 5.000.000</span>
-        <span class="harga-period">per semester · 44 sesi</span>
-        <span class="harga-per-sesi">= Rp 113.600 / sesi</span>
+        <span class="harga-jenjang">Reguler SD 4–5 &amp; SMP 7–8</span>
+        <span class="harga-nominal">Rp 480.000</span>
+        <span class="harga-period">per bulan · 8 sesi</span>
+        <span class="harga-per-sesi">Paket semester: Rp 3 jt → 3,5 jt → 4 jt</span>
       </div>
       <div class="harga-card">
-        <span class="harga-jenjang">SMP Kelas 7 & 8</span>
+        <span class="harga-jenjang">Kelas Ujung SD 6 &amp; SMP 9</span>
         <span class="harga-nominal">Rp 5.000.000</span>
-        <span class="harga-period">per semester · 44 sesi</span>
-        <span class="harga-per-sesi">= Rp 113.600 / sesi</span>
+        <span class="harga-period">per semester · incl. drilling akhir</span>
+        <span class="harga-per-sesi">Early Bird Rp 4,5 jt · Reguler Rp 5,5 jt</span>
       </div>
       <div class="harga-card">
-        <span class="harga-jenjang">SMP Kelas 9</span>
-        <span class="harga-nominal">Rp 5.500.000</span>
-        <span class="harga-period">per semester · 44 sesi</span>
-        <span class="harga-per-sesi">= Rp 125.000 / sesi</span>
+        <span class="harga-jenjang">Pendampingan Ujian (3 Mapel)</span>
+        <span class="harga-nominal">Rp 250.000</span>
+        <span class="harga-period">per anak · offline Klinik Ujian</span>
+        <span class="harga-per-sesi">SD: MTK, IPAS, B.Ing · SMP: MTK, IPA, B.Ing</span>
+      </div>
+      <div class="harga-card">
+        <span class="harga-jenjang">TKA / Try Out / Olimpiade</span>
+        <span class="harga-nominal">Rp 60.000</span>
+        <span class="harga-period">– Rp 75.000 / sesi (1 jam)</span>
+        <span class="harga-per-sesi">Labschool: Rp 250rb · MTsN: Rp 3 jt/30 sesi</span>
       </div>
     </div>
 
     <div class="included-section">
-      <h3>Yang sudah termasuk dalam harga:</h3>
+      <h3>Yang sudah termasuk dalam harga Reguler 2027:</h3>
       <div class="included-grid">
-        <span>Guru tetap per kelas</span>
-        <span>Semua mata pelajaran pokok</span>
+        <span>Guru tetap &amp; kelas paralel sesuai level</span>
+        <span>SD: MTK, IPAS, B. Indo, B. Ing</span>
+        <span>SMP: MTK, IPA, IPS, B. Indo, B. Ing</span>
+        <span>6 sesi Klinik Ujian (PTS &amp; PAS)</span>
         <span>Laporan perkembangan berkala</span>
-        <span>Konsultasi dengan wali kelas</span>
-        <span>Kelas pengganti jika guru berhalangan</span>
         <span>Akses portal orang tua (Sensipay)</span>
       </div>
+    </div>
+
+    <div class="policy-note">
+      <strong>Kenapa biaya antar siswa bisa berbeda? (Transparan, tanpa tawar-menawar)</strong><br />
+      Perbedaan hanya berasal dari: (1) <strong>waktu daftar / tangga kuota</strong> (Early Bird → Normal → Reguler), (2) <strong>sisa sesi efektif</strong> bila masuk di tengah bulan/semester (dihitung otomatis prorata), dan (3) <strong>pilihan bayar</strong> (bulanan vs lunas semester).<br />
+      <strong>Aturan Klinik Ujian:</strong> kisi-kisi sekolah dikirim maks. <strong>H-3</strong> (kiriman dadakan H-1/H-2 tetap didampingi memakai bank soal terdekat). Untuk sekolah tanpa ASAS/ASAT (mis. Al Azhar), jatah 3 sesi akhir semester otomatis dialihkan ke penguatan materi berikutnya.
     </div>
 
     <div class="section-b-cta">
@@ -776,17 +854,17 @@
         <span class="reframe-price">Rp 50.000</span>
       </div>
       <div class="reframe-item reframe-highlight">
-        <span class="reframe-label">1 bulan les di Bimbel JET</span>
-        <span class="reframe-price">Rp 750.000</span>
+        <span class="reframe-label">1 bulan les Reguler di Bimbel JET</span>
+        <span class="reframe-price">Rp 480.000</span>
       </div>
       <div class="reframe-item reframe-per-day">
         <span class="reframe-label">= per hari</span>
-        <span class="reframe-price highlight">Rp 25.000</span>
+        <span class="reframe-price highlight">Rp 16.000</span>
       </div>
     </div>
 
     <p class="reframe-note">
-      Rp 25.000 per hari, setara satu porsi ayam geprek delivery.
+      Rp 16.000 per hari — setara satu gelas minuman atau biaya parkir mall.
     </p>
 
     <div class="empati-box">
@@ -845,38 +923,46 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
-    <div class="footer-logo"><img src="logo-jet-crop.png" width="58" height="40" alt="" />Bimbel <span>JET</span></div>
-    <p>Les privat kelompok SD & SMP · Joglo, Jakarta Barat</p>
+    <div class="footer-logo"><img src="logo-jet-crop.png" width="58" height="40" alt="Logo Bimbel JET" />Bimbel <span>JET</span></div>
+    <p>Jl. Strategi Raya No.7b, RT.1/RW.6, Joglo, Kec. Kembangan, Kota Jakarta Barat, DKI Jakarta 11640</p>
+    <p>+021 2126 3518 · <a href="mailto:bimbeljet@gmail.com">bimbeljet@gmail.com</a> · @bimbeljet</p>
     <div class="footer-links">
       <a href="https://pay.bimbeljet.com/kelas">Lihat Program</a>
       <a href="https://pay.bimbeljet.com/pengajar">Jadi Guru JET</a>
-      <a href="https://pay.bimbeljet.com/guru/login">Daftar Pengajar</a>
+      <a href="https://pay.bimbeljet.com/daftar-pengajar">Daftar Pengajar</a>
+      <a href="https://pay.bimbeljet.com/guru/login">Portal Pengajar</a>
       <a href="https://pay.bimbeljet.com/konsultasi">Konsultasi</a>
       <a href="https://pay.bimbeljet.com/login">Login Portal</a>
     </div>
-    <p style="margin-top:1rem; font-size:0.75rem;">© 2026 Bimbel JET · Joglo Jakarta Barat · <a href="mailto:admin@bimbeljet.com">admin@bimbeljet.com</a></p>
+    <div class="footer-links" style="margin-top:0.4rem; font-size:0.8rem;">
+      <a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/privasi">Kebijakan Privasi</a>
+    </div>
+    <p style="margin-top:1rem; font-size:0.75rem;">© 2027 Bimbel JET · Joglo, Jakarta Barat</p>
   </div>
 </footer>
 
+<a href="https://wa.me/6281210382121" class="wa-float" target="_blank" rel="noopener" aria-label="Chat WhatsApp Bimbel JET">💬 Tanya WA</a>
+
 <script>
-// ── PRELOADER ──
-const preloader = document.getElementById('preloader');
-const video = preloader.querySelector('video');
-
-video.muted = false;
-video.volume = 0.8;
-
-function hidePreloader() {
-  preloader.classList.add('hide');
+// ── MOBILE MENU ──
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+if (navToggle && mobileMenu) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.textContent = isOpen ? '✕' : '☰';
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '☰';
+    });
+  });
 }
-
-setTimeout(hidePreloader, 3500);
-video.addEventListener('ended', () => hidePreloader());
-
-video.play().catch(() => {
-  video.muted = true;
-  video.play();
-});
 
 // ── SMOOTH SCROLL KE SEGMEN ──
 function scrollTo(selector) {
