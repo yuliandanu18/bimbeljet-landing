@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contoh Tampilan Modul Cetak B5 — Bimbel JET</title>
+    <meta name="description" content="Preview contoh halaman modul cetak ukuran B5 (80 gsm bolak-balik) Bimbel JET untuk siswa Boarding, TPA, ANBK, SD & SMP.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .wm-layer {
+            background-image: repeating-linear-gradient(
+                -28deg,
+                rgba(26, 51, 96, 0.06) 0px,
+                rgba(26, 51, 96, 0.06) 1px,
+                transparent 1px,
+                transparent 80px
+            );
+        }
+        .wm-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            user-select: none;
+        }
+        .wm-text span {
+            transform: rotate(-28deg);
+            font-weight: 800;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            letter-spacing: 0.16em;
+            color: rgba(26, 51, 96, 0.12);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen" oncontextmenu="return false;">
+
+    <header class="sticky top-0 z-30 bg-[#1a3360]/95 backdrop-blur border-b border-white/10">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div>
+                <p class="text-sm font-bold text-white leading-tight">Contoh Modul Cetak B5</p>
+                <p class="text-[11px] text-amber-300">Bimbel JET · 80 gsm Bolak-Balik</p>
+            </div>
+            <a href="https://pay.bimbeljet.com/kelas/boarding-intensif-tes-bp-psb-kelas-ujung"
+               class="shrink-0 rounded-lg bg-[#F0A500] px-3 py-1.5 text-xs font-bold text-[#1a3360] hover:bg-amber-400">
+                Lihat Paket →
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-3 py-5 space-y-5">
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 text-xs text-slate-200 leading-relaxed">
+            Ini contoh tata letak halaman modul cetak <strong>Bimbel JET</strong> (ukuran <strong>B5</strong>).<br>
+            Untuk paket <strong>Boarding / Santri</strong>, isi bab disesuaikan target siswa (mis. <strong>TPA, ANBK, Tes BP, atau PSB</strong>) — nyaman dikerjakan tanpa HP di pondok.
+        </div>
+
+        <section class="space-y-4">
+            <figure class="space-y-1.5">
+                <div class="relative rounded-xl overflow-hidden bg-white shadow-xl wm-layer">
+                    <img src="page_1.webp" alt="Contoh Halaman 1 Modul B5 Bimbel JET" draggable="false"
+                         class="w-full h-auto block select-none pointer-events-none">
+                    <div class="wm-text"><span>CONTOH · BIMBEL JET</span></div>
+                </div>
+                <figcaption class="text-[11px] text-slate-400 text-center">Halaman 1 — Sampul / Pembuka Unit</figcaption>
+            </figure>
+
+            <figure class="space-y-1.5">
+                <div class="relative rounded-xl overflow-hidden bg-white shadow-xl wm-layer">
+                    <img src="page_2.webp" alt="Contoh Daftar Isi & Peta QR Code Modul B5" draggable="false"
+                         class="w-full h-auto block select-none pointer-events-none">
+                    <div class="wm-text"><span>CONTOH · BIMBEL JET</span></div>
+                </div>
+                <figcaption class="text-[11px] text-slate-400 text-center">Halaman 2 — Daftar Isi &amp; Peta QR Code (Latihan di Rumah)</figcaption>
+            </figure>
+
+            <figure class="space-y-1.5">
+                <div class="relative rounded-xl overflow-hidden bg-white shadow-xl wm-layer">
+                    <img src="page_3.webp" alt="Contoh Materi Modul B5" draggable="false"
+                         class="w-full h-auto block select-none pointer-events-none">
+                    <div class="wm-text"><span>CONTOH · BIMBEL JET</span></div>
+                </div>
+                <figcaption class="text-[11px] text-slate-400 text-center">Halaman 3 — Ringkasan Materi Inti</figcaption>
+            </figure>
+
+            <figure class="space-y-1.5">
+                <div class="relative rounded-xl overflow-hidden bg-white shadow-xl wm-layer">
+                    <img src="page_4.webp" alt="Contoh Latihan Soal Modul B5" draggable="false"
+                         class="w-full h-auto block select-none pointer-events-none">
+                    <div class="wm-text"><span>CONTOH · BIMBEL JET</span></div>
+                </div>
+                <figcaption class="text-[11px] text-slate-400 text-center">Halaman 4 — Contoh &amp; Latihan Soal Bertahap</figcaption>
+            </figure>
+        </section>
+
+        <div class="rounded-2xl bg-[#1a3360] border border-white/10 p-4 text-center space-y-3">
+            <p class="text-sm font-bold text-white">Mau versi cetak khusus untuk Ananda?</p>
+            <p class="text-xs text-slate-300">Idealnya kirim materi/konfirmasi <strong>H-3 s.d. H-5</strong> sebelum dibawa balik ke pondok agar rapi dicetak &amp; dijilid.</p>
+            <a href="https://pay.bimbeljet.com/kelas/boarding-intensif-tes-bp-psb-kelas-ujung"
+               class="block w-full rounded-xl bg-[#F0A500] py-2.5 text-sm font-bold text-[#1a3360] hover:bg-amber-400">
+                Lihat Detail Paket Boarding Intensif →
+            </a>
+        </div>
+
+        <p class="text-center text-[11px] text-slate-500 pb-6">© 2027 Bimbel JET · Joglo, Jakarta Barat · @bimbeljet</p>
+    </main>
+</body>
+</html>
